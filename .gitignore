@@ -1,0 +1,6 @@
+# Shopify CLI
+.shopify/
+
+# Local tooling and notes (not part of the theme)
+.foundry/
+learnings/

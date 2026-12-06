@@ -1,0 +1,97 @@
+<div class="page-width quote-form">
+  <h2>{{ section.settings.heading }}</h2>
+
+  {%- form 'contact', id: 'QuoteForm' -%}
+    {%- if form.posted_successfully? -%}
+      <p role="status">Thank you! We'll send your quote soon.</p>
+    {%- endif -%}
+    {%- if form.errors -%}
+      <p role="alert">{{ form.errors | default_errors }}</p>
+    {%- endif -%}
+
+    <label for="quote-name">Name</label>
+    <input id="quote-name" type="text" name="contact[name]" required autocomplete="name">
+
+    <label for="quote-email">Email</label>
+    <input id="quote-email" type="email" name="contact[email]" required autocomplete="email">
+
+    <label for="quote-postcode">Postcode</label>
+    <input id="quote-postcode" type="text" name="contact[Postcode]" required autocomplete="postal-code">
+
+    <label for="quote-notes">Notes</label>
+    <textarea id="quote-notes" name="contact[body]"></textarea>
+
+    {%- comment -%} Prefilled fields, filled by JS on submit {%- endcomment -%}
+    <input type="hidden" name="contact[Product]" value="{{ product.title | escape }}">
+    <input type="hidden" id="quote-variant" name="contact[Variant]">
+    <input type="hidden" id="quote-length" name="contact[Length (mm)]">
+    <input type="hidden" id="quote-width" name="contact[Width (mm)]">
+
+    {%- comment -%} Honeypot: humans can't see it, bots fill it {%- endcomment -%}
+    <div class="visually-hidden" aria-hidden="true">
+      <label for="quote-website">Leave this empty</label>
+      <input id="quote-website" type="text" name="contact[website]" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button type="submit" class="button">Request a free quote</button>
+  {%- endform -%}
+</div>
+{% style %}
+  .quote-form form {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 70rem;
+    width:100%; 
+    margin-bottom:80px; 
+  }
+  .quote-form input,
+  .quote-form textarea {
+    width: 100%;
+    padding: 1rem;
+    font: inherit;
+    border: 1px solid rgba(var(--color-foreground), 0.5);
+  }
+  .quote-form textarea {
+    min-height: 10rem;
+  }
+  .quote-form button {
+    justify-self: start;
+    margin-top: 1rem;
+  }
+  .quote-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .quote-form input{
+    height:4.2rem; 
+  }
+{% endstyle %}
+<script>
+  document.getElementById('QuoteForm').addEventListener('submit', function (e) {
+    // Honeypot: if filled, a bot sent it → stop
+    if (document.getElementById('quote-website').value !== '') {
+      e.preventDefault();
+      return;
+    }
+    // Prefill size + variant from the product form
+    const variants = {{ product.variants | json }};
+    const idInput = document.querySelector('form[action*="/cart/add"] [name="id"]');
+    const variant = idInput ? variants.find(v => v.id == idInput.value) : null;
+    document.getElementById('quote-variant').value = variant ? variant.title : '';
+    document.getElementById('quote-length').value = document.getElementById('worktop-length')?.value || '';
+    document.getElementById('quote-width').value = document.getElementById('worktop-width')?.value || '';
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Quote form",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Request a free quote" }
+  ],
+  "presets": [{ "name": "Quote form" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

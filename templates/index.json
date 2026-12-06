@@ -1,0 +1,244 @@
+
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Discover Quartz & Tile",
+            "heading_size": "h0"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/45568b4e7c294baf9bc7fc280cf18bc2.jpg",
+        "image_overlay_opacity": 40,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "all",
+        "products_to_show": 8,
+        "title": "Explore Our Products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    },
+    "image_with_text_ewnUym": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_yiFQHU": {
+          "type": "heading",
+          "settings": {
+            "heading": "Colors and Finishes to Explore",
+            "heading_size": "h1"
+          }
+        },
+        "text_tUipBU": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Browse quartz in a variety of named shades, from crisp whites and deep blacks to warm beige and subtle greys, alongside Woodland green tiles.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_qMKKDi": {
+          "type": "button",
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "#",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_yiFQHU",
+        "text_tUipBU",
+        "button_qMKKDi"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/quartz-beige-sample-e68b6ebc.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "multicolumn_qHUkqa": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_nMWTVE": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/quartz-grey-sample-5d7488e1.png",
+            "title": "Quartz in a Range of Tones",
+            "text": "<p>Browse quartz options in shades including Ash Grey, Storm Grey, Snow White, and Midnight Black.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_8U3N4U": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/quartz-beige-sample-e68b6ebc.png",
+            "title": "Find Your Beige",
+            "text": "<p>Discover Desert Beige, Cream Beige, and Sand Beige quartz alongside the wider color collection.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_jXV9BU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/tile-30mm-bevelled-610d386d.png",
+            "title": "Explore Tile Details",
+            "text": "<p>Explore tile shapes and edge finishes to find options that suit your project.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_nMWTVE",
+        "column_8U3N4U",
+        "column_jXV9BU"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "Explore the Collection",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "Button label",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "multirow_HB7Xnj": {
+      "type": "multirow",
+      "blocks": {
+        "row_aCEWf6": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/quartz-grey-sample-5d7488e1.png",
+            "caption": "Quartz",
+            "heading": "Explore Grey Quartz",
+            "text": "<p>Browse grey quartz shades including Ash Grey, Storm Grey, and Concrete Grey.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_DPftKe": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/quartz-beige-sample-e68b6ebc.png",
+            "caption": "Quartz",
+            "heading": "Warm Beige Tones",
+            "text": "<p>Discover Desert Beige, Cream Beige, and Sand Beige quartz options.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_bDYVfw": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/tile-30mm-bevelled-610d386d.png",
+            "caption": "Tiles",
+            "heading": "Tile Shapes & Edge Finishes",
+            "text": "<p>Explore tile shape and edge finish options, including Straight, Bullnose, and Bevelled.</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_aCEWf6",
+        "row_DPftKe",
+        "row_bDYVfw"
+      ],
+      "name": "t:sections.multirow.presets.name",
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "image_layout": "alternate-left",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "featured_collection",
+    "image_with_text_ewnUym",
+    "multicolumn_qHUkqa",
+    "multirow_HB7Xnj"
+  ]
+}
