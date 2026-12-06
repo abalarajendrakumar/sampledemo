@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
-
+    
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
@@ -27,7 +27,22 @@
     {% endif %}
 
     {% render 'meta-tags' %}
-
+    {%- liquid
+        assign is_filtered = false
+        if template.name == 'collection'
+          for filter in collection.filters
+            if filter.active_values.size > 0 or filter.min_value.value != blank or filter.max_value.value != blank
+              assign is_filtered = true
+            endif
+          endfor
+          if collection.sort_by != blank
+            assign is_filtered = true
+          endif
+        endif
+    -%}
+      {%- if is_filtered -%}
+        <meta name="robots" content="noindex, follow">
+      {%- endif -%}
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';
 
