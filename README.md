@@ -1,17 +1,19 @@
 # practicedemo
-
+Preview link - https://practice-demo-7ihkuxfm.myshopify.com/products/woodland-green-tiles
 # Task 1 – Custom-size worktop
 First Customer enters length/width (mm), with min/max validation and size saved as line item properties in cart,checkout.
 Pricing -  Shopify charges variant price × quantity, so 1 quantity = 0.01 m².
 Cheating - a user can edit the page or change the quantity in the cart.
 Protection - a Liquid check in the cart (server side) compares size and quantity.
 If they don't match, it shows an error and disables Checkout and going directly to /checkout is still possible.
+Screenshots - https://prnt.sc/hvIHS2Z-h5V_  https://prnt.sc/yLHldhJSMeur - https://prnt.sc/B-_6urWttjqS
 
 # Task 2 – Collection filtering
 - Colour and Finish linked by product metafields.
 - Filters: colour (swatches), finish, thickness, using Search & Discovery + Dawn AJAX filtering
 - SEO: canonical points to the clean collection URL. Filtered/sorted URLs get
   `noindex, follow`.
+  screenshot - https://prnt.sc/EQhWtrN6bU6M
 
 # Task 3 – Performance and SEO (mobile, Lighthouse)
 Homepage, mobile, Lighthouse 13.5.0.
@@ -21,9 +23,9 @@ Full reports (download and open in a browser):
 - [After](docs/lighthouse/lighthouse-after.html)
 
 # Task 4 – Front-end fixes
-- **FAQ:** div → `<button>` with `aria-expanded` / `aria-controls`, keyboard works, focus style.
-- Images: `image_tag` with width/height, srcset, sizes, lazy loading.
-- Mega menu: overlapped at 990–1199 px with many items → drawer below 1200 px.
+  FAQ: div → `<button>` with `aria-expanded` / `aria-controls`, keyboard works, focus style. Issue - https://prnt.sc/FuzVVBAUBd6G Fix - https://prnt.sc/0j4pg2qGKzbR
+- Images: `image_tag` with width/height, srcset, sizes, lazy loading.  
+- Mega menu: overlapped at 990–1199 px with many items → drawer below 1200 px. Issue - https://prnt.sc/5-UBwkNGHUWE Fix - https://prnt.sc/qZt7FUC1v3zd
   Dawn's `<details>` menu already supports keyboard, Escape and touch.
   
 # Task 5 
