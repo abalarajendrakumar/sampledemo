@@ -136,13 +136,13 @@ cart-items {
     justify-content: space-between;
     border: 0;
   }
-
+.cart__ctas button{ height:4.8rem; }
   .cart__footer-wrapper:last-child {
     padding-top: 0;
   }
 
   .cart__footer > * {
-    width: 35rem;
+    width: 79rem;
   }
 
   .cart__footer > * + * {

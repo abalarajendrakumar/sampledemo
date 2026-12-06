@@ -3,6 +3,20 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
 
+{%- liquid
+  assign cart_has_error = false
+  for item in cart.items
+    if item.product.tags contains 'worktop'
+      assign l = item.properties['Length (mm)'] | plus: 0
+      assign w = item.properties['width (mm)'] | plus: 0
+      assign expected = l | times: w | divided_by: 10000.0 | round
+      if l < 300 or l > 3000 or w < 300 or w > 3000 or item.quantity != expected
+        assign cart_has_error = true
+      endif
+    endif
+  endfor
+-%}
+
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -105,19 +119,14 @@
               </div>
             {%- else -%}
               <div class="cart__ctas" {{ block.shopify_attributes }}>
-                <button
-                  type="submit"
-                  id="checkout"
-                  class="cart__checkout-button button"
-                  name="checkout"
-                  {% if cart == empty %}
-                    disabled
+                  {% if cart_has_error %}
+                    <p class="cart-error" role="alert">Please check your worktop size. The quantity doesn't match the size.</p>
                   {% endif %}
-                  form="cart"
-                >
-                  {{ 'sections.cart.checkout' | t }}
-                </button>
-              </div>
+                  <button type="submit" id="checkout" class="cart__checkout-button button" name="checkout"
+                    {% if cart == empty or cart_has_error %} disabled{% endif %} form="cart">
+                    {{ 'sections.cart.checkout' | t }}
+                  </button>
+                </div>
 
               {%- if additional_checkout_buttons -%}
                 <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
@@ -132,7 +141,13 @@
     </div>
   </div>
 </div>
-
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    subscribe(PUB_SUB_EVENTS.cartUpdate, function () {
+      window.location.reload();
+    });
+  });
+</script>
 {% schema %}
 {
   "name": "t:sections.main-cart-footer.name",

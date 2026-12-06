@@ -115,6 +115,7 @@
                       price_class: 'price--large'
                     -%}
                   </div>
+                 
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -141,6 +142,7 @@
                       {{ form | payment_terms }}
                     {%- endform -%}
                   </div>
+                  
                 {%- when 'inventory' -%}
                   <p
                     class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
@@ -192,12 +194,14 @@
                       {%- endif -%}
                     {%- endif -%}
                   </p>
+                  
                 {%- when 'description' -%}
                   {%- if product.description != blank -%}
                     <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                       {{ product.description }}
                     </div>
                   {%- endif -%}
+                  
                 {%- when 'sku' -%}
                   <p
                     class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -382,6 +386,7 @@
                         </price-per-item>
                       {%- endif -%}
                     </div>
+                    
                     <div class="quantity__rules caption" id="Quantity-Rules-{{ section.id }}">
                       {%- if product.selected_or_first_available_variant.quantity_rule.increment > 1 -%}
                         <span class="divider">
@@ -488,6 +493,20 @@
                     block: block,
                     product_form_id: product_form_id
                   %}
+                   <div class="custom-data">
+                    <div class="text-wrap">
+                      <label for="length">Length in mm</label>
+                      <input type="number" id="worktop-length" form="product-form-{{ section.id }}"  name="properties[Length (mm)]" placeholder="Enter length" class="custom-fields" min="300" max="3000" required aria-describedby="length-error"  />
+                      <p id="length-error"></p>
+                      
+                    </div>
+                    <div class="text-wrap">
+                      <label for ="width">Width in mm</label>
+                      <input type="number" id="worktop-width" form="product-form-{{ section.id }}"  name="properties[width (mm)]" placeholder="Enter width" class="custom-fields" min="300" max="3000" required aria-describedby="width-error"  />
+                       <p id="width-error"></p>
+                       <div id="price-breakdown" aria-live="polite"></div>
+                    </div>
+                  </div>
                 {%- when 'buy_buttons' -%}
                   {%- render 'buy-buttons',
                     block: block,
@@ -742,14 +761,93 @@
           assign seo_media = product.featured_media
         endif
       -%}
-
       <script type="application/ld+json">
         {{ product | structured_data }}
       </script>
     </div>
   </product-component>
 </product-info>
+<script>
+const lengthInput = document.getElementById("worktop-length");
+const lengthError = document.getElementById("length-error");
+const widthInput = document.getElementById("worktop-width");
+const widthError = document.getElementById("width-error");
+const addButton = document.querySelector('#product-form-{{ section.id }} [name="add"]');
+const qtyInput = document.querySelector('#Quantity-{{ section.id }}'); 
+const breakdown = document.getElementById("price-breakdown");
+const variants = {{ product.variants | json }};
+const variantIdInput = document.querySelector('#product-form-{{ section.id }} [name="id"]');
+function checkLength() {
+  const lvalue = parseInt(lengthInput.value);
+  if (lengthInput.value === "") {
+    lengthError.textContent = "";
+    return false;
+  }
+  if (lvalue < 300 || lvalue > 3000) {
+    lengthError.textContent = "Please enter a length between 300 and 3000 mm";
+    return false;
+  }
+  lengthError.textContent = "";
+  return true;
+}
+function checkWidth() {
+  const wvalue = parseInt(widthInput.value);
+  if (widthInput.value === "") {
+    widthError.textContent = "";
+    return false;
+  }
+  if (wvalue < 300 || wvalue > 3000) {
+    widthError.textContent = "Please enter a width between 300 and 3000 mm";
+    return false;
+  }
+  widthError.textContent = "";
+  return true;
+}
 
+function validate() {
+  const lengthOk = checkLength();
+  const widthOk = checkWidth();
+  addButton.disabled = !(lengthOk && widthOk);
+  if (lengthOk && widthOk) {
+    qtyInput.value = Math.round(parseInt(lengthInput.value) * parseInt(widthInput.value) / 10000);
+
+    const variant = variants.find(v => v.id == variantIdInput.value);
+    const area = qtyInput.value / 100;
+    const perM2 = variant.price;                 // price is in cents
+    const total = variant.price * qtyInput.value / 100;
+    breakdown.innerHTML =
+      "Area: " + area.toFixed(2) + " m²<br>" +
+      "Price per m²: $" + (perM2).toFixed(2) + "<br>" +
+      "Total: $" + total.toFixed(2);
+  }
+  else {
+    breakdown.innerHTML = "";
+  }
+}
+lengthInput.addEventListener("input", validate);
+widthInput.addEventListener("input", validate);
+validate();
+document.getElementById('product-form-{{ section.id }}').addEventListener('submit', function (e) {
+  validate();
+  if (!(checkLength() && checkWidth())) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (lengthInput.value === '') lengthError.textContent = 'Please enter a length';
+    if (widthInput.value === '') widthError.textContent = 'Please enter a width';
+  }
+}, true);
+document.addEventListener('change', function (e) {
+  if (e.target.closest('variant-selects')) {
+    setTimeout(validate, 500);
+  }
+});
+</script>
+{% style %}
+  #Quantity-Form-{{ section.id }},
+  #price-{{ section.id }} {
+    display: none;
+  }
+{% endstyle %}
 {% schema %}
 {
   "name": "t:sections.main-product.name",

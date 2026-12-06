@@ -18,7 +18,19 @@
     visibility: hidden;
   }
 </style>
-
+{%- liquid
+  assign cart_has_error = false
+  for item in cart.items
+    if item.product.tags contains 'worktop'
+      assign l = item.properties['Length (mm)'] | plus: 0
+      assign w = item.properties['width (mm)'] | plus: 0
+      assign expected = l | times: w | divided_by: 10000.0 | round
+      if l < 300 or l > 3000 or w < 300 or w > 3000 or item.quantity != expected
+        assign cart_has_error = true
+      endif
+    endif
+  endfor
+-%}
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
     <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
@@ -525,7 +537,9 @@
               </ul>
             {%- endif -%}
           </div>
-
+          {% if cart_has_error %}
+            <p class="cart-error" role="alert">Please check your worktop size. The quantity doesn't match the size.</p>
+          {% endif %}
           <div class="totals" role="status">
             <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
             <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
@@ -573,20 +587,22 @@
         </div>
 
         <!-- CTAs -->
-
+       
         <div class="cart__ctas" {{ block.shopify_attributes }}>
-          <button
-            type="submit"
-            id="CartDrawer-Checkout"
-            class="cart__checkout-button button"
-            name="checkout"
-            form="CartDrawer-Form"
-            {% if cart == empty %}
-              disabled
-            {% endif %}
-          >
+        
+            <button
+              type="submit"
+              id="CartDrawer-Checkout"
+              class="cart__checkout-button button"
+              name="checkout"
+              form="CartDrawer-Form"
+              {% if cart == empty or cart_has_error %}
+                disabled
+              {% endif %}
+            >
             {{ 'sections.cart.checkout' | t }}
           </button>
+          
         </div>
       </div>
     </div>
