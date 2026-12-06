@@ -762,6 +762,34 @@
         endif
       -%}
       <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "{{ shop.url }}"
+          }
+          {%- if collection -%},
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ collection.title | json }},
+            "item": "{{ shop.url }}{{ collection.url }}"
+          }
+          {%- endif -%},
+          {
+            "@type": "ListItem",
+            "position": {% if collection %}3{% else %}2{% endif %},
+            "name": {{ product.title | json }},
+            "item": "{{ shop.url }}{{ product.url }}"
+          }
+        ]
+      }
+      </script>
+      <script type="application/ld+json">
         {{ product | structured_data }}
       </script>
     </div>
