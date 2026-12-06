@@ -28,13 +28,18 @@
     }
   {%- endif -%}
 
-  {%- if section.settings.menu_type_desktop != "drawer" -%}
-    @media screen and (min-width: 990px) {
-      header-drawer {
-        display: none;
+    {%- if section.settings.menu_type_desktop != "drawer" -%}
+      @media screen and (min-width: 1200px) {
+        header-drawer { display: none; }
       }
-    }
-  {%- endif -%}
+      @media screen and (min-width: 990px) and (max-width: 1199px) {
+        .header__inline-menu { display: none; }
+        .header {
+          grid-template-areas: 'left-icons heading icons';
+          grid-template-columns: 1fr 2fr 1fr;
+        }
+      }
+    {%- endif -%}
 
   .menu-drawer-container {
     display: flex;

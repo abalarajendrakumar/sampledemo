@@ -1,0 +1,78 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "faq_section_RdrjkB": {
+      "type": "faq-section",
+      "blocks": {
+        "question_EbN9re": {
+          "type": "question",
+          "settings": {
+            "question": "Question1",
+            "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud<br/><br/></p>"
+          }
+        },
+        "question_PaENeV": {
+          "type": "question",
+          "settings": {
+            "question": "Question2",
+            "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud</p>"
+          }
+        },
+        "question_f3keTt": {
+          "type": "question",
+          "settings": {
+            "question": "Question3",
+            "answer": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_EbN9re",
+        "question_PaENeV",
+        "question_f3keTt"
+      ],
+      "name": "FAQ section",
+      "settings": {
+        "heading": "Frequently asked questions"
+      }
+    },
+    "custom_image_eQx7r4": {
+      "type": "custom-image",
+      "blocks": {
+        "image_U7fLUV": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/45568b4e7c294baf9bc7fc280cf18bc2.jpg",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_U7fLUV"
+      ],
+      "name": "Task 4 images",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "faq_section_RdrjkB",
+    "custom_image_eQx7r4"
+  ]
+}
